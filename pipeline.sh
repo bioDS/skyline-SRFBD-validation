@@ -35,12 +35,12 @@
 #
 # This script finishes once the jobs are submitted; the SLURM jobs keep running
 # afterwards. Check progress with:  squeue -u $USER
-
+ 
 # Created using Claude
-
+ 
 set -e
 shopt -s inherit_errexit 2>/dev/null || true   # make set -e apply inside $(...) too (bash >= 4.4)
-
+ 
 CLOCK=false
 NTREES=200
 NTREES_ARGS=()
@@ -64,14 +64,14 @@ for a in "$@"; do
     fi
 done
 set -- "${args[@]}"
-
+ 
 MODE=${1:-all}
-
+ 
 FOUR_TEMPLATE_NOCLOCK=templates/ssRanges_inference_template.xml
 ONE_TEMPLATE_NOCLOCK=templates/ssRanges_inference_template_one_int.xml
 FOUR_TEMPLATE_CLOCK=templates/ssRanges_inference_template_clock_rate.xml
 ONE_TEMPLATE_CLOCK=templates/ssRanges_inference_template_one_int_clock_rate.xml
-
+ 
 if [[ "$CLOCK" == true ]]; then
     FOUR_TEMPLATE=$FOUR_TEMPLATE_CLOCK
     ONE_TEMPLATE=$ONE_TEMPLATE_CLOCK
@@ -81,9 +81,12 @@ else
 fi
 CHECK_TEMPLATE=${2:-templates/check_single_int.xml}
 FOUR_ONLY_TEMPLATE=${2:-$FOUR_TEMPLATE}
-
+ 
 if [[ "$MODE" != "all" && "$MODE" != "one" && "$MODE" != "two" && "$MODE" != "both" && "$MODE" != "four" && "$MODE" != "submit" ]]; then
-    echo "Usage: bash pipeline.sh [all|one|two|both|four] [inference_template] [--clock] [--ntrees=N]" >&2
+    echo "Unknown mode: '$MODE'" >&2
+    echo "Usage: bash pipeline.sh [all|one|two|both|four] [inference_template] [--clock] [--ntrees=N] [--no-move]" >&2
+    echo "       bash pipeline.sh submit RUN [RUN...]" >&2
+    exit 1
 fi
 if [[ "$CLOCK" == true && ( "$MODE" == "submit" || "$MODE" == "one" || "$MODE" == "both" ) ]]; then
     echo "Note: --clock has no effect with $MODE." >&2
@@ -104,7 +107,7 @@ if [[ "$MODE" != "submit" ]]; then
         fi
     done
 fi
-
+ 
 # Always use the same R and package library, whatever conda env or module is active.
 # Packages in ~/Rlibs were built with the system R 4.5.2; a different R can't load them.
 # Any R_LIBS_USER from ~/.bashrc is ignored on purpose. To use something else:
@@ -124,7 +127,7 @@ if ! "$RSCRIPT" -e 'for (p in c("ape", "beastio", "geiger")) suppressPackageStar
     exit 1
 fi
 rm -f /tmp/pipeline_rcheck_$$
-
+ 
 if [[ "$AUTO_MOVE" == true ]]; then
     for f in auto_move.sh move_completed.sh; do
         if [[ ! -f "$f" ]]; then
@@ -133,9 +136,9 @@ if [[ "$AUTO_MOVE" == true ]]; then
         fi
     done
 fi
-
+ 
 mkdir -p runs/slurm_logs
-
+ 
 # Lock: only one pipeline.sh may simulate here at a time. The lock is released
 # automatically when this script exits (i.e. once all jobs are submitted).
 if [[ "$MODE" != "submit" ]] && command -v flock >/dev/null 2>&1; then
@@ -147,13 +150,13 @@ if [[ "$MODE" != "submit" ]] && command -v flock >/dev/null 2>&1; then
         exit 1
     fi
 fi
-
+ 
 # The run simulate.R just wrote to is always the highest-numbered run_NUM
 # (overwrite = FALSE creates highest + 1; overwrite = TRUE reuses the highest).
 latest_run() {
     ls -1 runs | grep -E '^run_[0-9]+$' | sed 's/^run_//' | sort -n | tail -n 1
 }
-
+ 
 # For one run, submit two chained jobs:
 #   1. BEAST inference (array job)
 #   2. make graphs, once every array task has finished (afterany: also runs if some failed;
@@ -163,7 +166,7 @@ submit_run() {
     local run=$1
     local logs="runs/run_${run}/slurm_logs"
     mkdir -p "$logs"
-
+ 
     local ntasks
     if [[ ! -d "runs/run_${run}/inf" ]]; then
         echo "run_${run}: no inf/ folder" >&2
@@ -172,7 +175,7 @@ submit_run() {
     # count replicate folders, including ones already moved to /mnt (symlinks)
     ntasks=$(find "runs/run_${run}/inf" -mindepth 1 -maxdepth 1 \( -type d -o -type l \) \
              ! -name '*.moving' | wc -l)
-
+ 
     local inf_job plot_job move_job="" deps
     if ! inf_job=$(sbatch --parsable --array=1-"$ntasks" run_BEAST_inferences.sh "$run"); then
         echo "run_${run}: inference submission FAILED" >&2
@@ -180,7 +183,7 @@ submit_run() {
     fi
     inf_job=${inf_job%%;*}   # strip cluster name if present
     deps="afterany:${inf_job}"
-
+ 
     # mover: moves finished replicates to /mnt while the array runs (see auto_move.sh)
     if [[ "$AUTO_MOVE" == true ]]; then
         if move_job=$(sbatch --parsable \
@@ -196,7 +199,7 @@ submit_run() {
             move_job=""
         fi
     fi
-
+ 
     if ! plot_job=$(sbatch --parsable \
            --dependency="$deps" \
            --job-name="plots_${run}" \
@@ -208,10 +211,10 @@ submit_run() {
         exit 1
     fi
     plot_job=${plot_job%%;*}
-
+ 
     echo "run_${run}: inference ${inf_job}${move_job:+, mover ${move_job}} -> graphs ${plot_job}"
 }
-
+ 
 # Simulate one setup, submit its jobs, and print the run number.
 # Usage: simulate_and_submit LABEL [simulate.R arguments...]
 # Progress messages go to stderr so that only the run number is captured.
@@ -228,7 +231,7 @@ simulate_and_submit() {
     submit_run "$run" >&2
     echo "$run"
 }
-
+ 
 if [[ "$MODE" == "submit" ]]; then
     shift
     if [[ $# -eq 0 ]]; then
@@ -247,18 +250,18 @@ if [[ "$MODE" == "submit" ]]; then
     echo "All jobs submitted - they keep running after this script exits. Check with: squeue -u \$USER"
     exit 0
 fi
-
+ 
 if [[ "$MODE" == "one" ]]; then
     RUN_CHECK=$(simulate_and_submit "One interval (template: $CHECK_TEMPLATE)" \
                 --times=0 --inference_template="$CHECK_TEMPLATE")
-
+ 
     echo "$(date '+%Y-%m-%d %H:%M')  one_interval_check=run_${RUN_CHECK}  template=${CHECK_TEMPLATE}" >> runs/pipeline_runs.txt
     echo "Run number saved to runs/pipeline_runs.txt"
     echo "Graphs will appear in runs/run_${RUN_CHECK}/figures/"
 elif [[ "$MODE" == "four" ]]; then
     RUN_FOUR=$(simulate_and_submit "Four intervals (template: $FOUR_ONLY_TEMPLATE)" \
                --inference_template="$FOUR_ONLY_TEMPLATE")
-
+ 
     echo "$(date '+%Y-%m-%d %H:%M')  clock=${CLOCK}  ntrees=${NTREES}  four_intervals=run_${RUN_FOUR}  four_template=${FOUR_ONLY_TEMPLATE}" >> runs/pipeline_runs.txt
     echo "Run number saved to runs/pipeline_runs.txt"
     echo "Graphs will appear in runs/run_${RUN_FOUR}/figures/"
@@ -273,7 +276,7 @@ elif [[ "$MODE" == "both" ]]; then
                      --inference_template="$FOUR_TEMPLATE_CLOCK")
     RUN_ONE_CLOCK=$(simulate_and_submit "One interval, estimated clock (template: $ONE_TEMPLATE_CLOCK)" \
                     --times=0 --inference_template="$ONE_TEMPLATE_CLOCK")
-
+ 
     echo "$(date '+%Y-%m-%d %H:%M')  clock=false  four_intervals=run_${RUN_FOUR}  one_interval=run_${RUN_ONE}  four_template=${FOUR_TEMPLATE_NOCLOCK}  one_template=${ONE_TEMPLATE_NOCLOCK}" >> runs/pipeline_runs.txt
     echo "$(date '+%Y-%m-%d %H:%M')  clock=true  four_intervals=run_${RUN_FOUR_CLOCK}  one_interval=run_${RUN_ONE_CLOCK}  four_template=${FOUR_TEMPLATE_CLOCK}  one_template=${ONE_TEMPLATE_CLOCK}" >> runs/pipeline_runs.txt
     echo "Run numbers saved to runs/pipeline_runs.txt"
@@ -283,16 +286,16 @@ else
     # 1. four intervals (simulate.R defaults, template passed explicitly)
     RUN_FOUR=$(simulate_and_submit "Four intervals (template: $FOUR_TEMPLATE)" \
                --inference_template="$FOUR_TEMPLATE")
-
+ 
     # 2. one interval
     RUN_ONE=$(simulate_and_submit "One interval (template: $ONE_TEMPLATE)" \
               --times=0 --inference_template="$ONE_TEMPLATE")
-
+ 
     if [[ "$MODE" == "all" ]]; then
         # 3. one interval, check_single_int template
         RUN_CHECK=$(simulate_and_submit "One interval (template: $CHECK_TEMPLATE)" \
                     --times=0 --inference_template="$CHECK_TEMPLATE")
-
+ 
         echo "$(date '+%Y-%m-%d %H:%M')  clock=${CLOCK}  four_intervals=run_${RUN_FOUR}  one_interval=run_${RUN_ONE}  one_interval_check=run_${RUN_CHECK}  four_template=${FOUR_TEMPLATE}  one_template=${ONE_TEMPLATE}  check_template=${CHECK_TEMPLATE}" >> runs/pipeline_runs.txt
         echo "Run numbers saved to runs/pipeline_runs.txt"
         echo "Graphs will appear in runs/run_${RUN_FOUR}/figures/, runs/run_${RUN_ONE}/figures/ and runs/run_${RUN_CHECK}/figures/"
@@ -302,5 +305,5 @@ else
         echo "Graphs will appear in runs/run_${RUN_FOUR}/figures/ and runs/run_${RUN_ONE}/figures/"
     fi
 fi
-
+ 
 echo "All jobs submitted - they keep running after this script exits. Check with: squeue -u \$USER"
