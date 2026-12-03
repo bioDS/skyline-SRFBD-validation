@@ -1,0 +1,405 @@
+Setting number of threads to 2
+File: ssRanges_inference.xml seed: 42 threads: 2
+Unexpected behavior may follow!
+Unexpected behavior may follow!
+Unexpected behavior may follow!
+Loading package flc v1.2.0 feast v10.6.0 BEASTLabs v2.0.3 phylodynamics v1.4.0 SA v2.1.1 BEAST.app v2.7.8 NS v1.2.2 BDSKY v1.5.1 MM v1.2.1 PIQMEE v1.1.0 CCD v1.0.3 SRanges v0.1.3 MSBD v2.0.5 Recombination v1.0.1 CoupledMCMC v1.2.2 Mascot v3.0.7 Babel v0.4.2 SpeciesNetwork v1.0.0 ClaDS v2.1.2 LPhyBeastExt v1.0.0 BEAST.base v2.7.8 SSM v1.2.2 GEO_SPHERE v1.4.2 SSRanges v0.0.3 EpiInf v8.0.0 STACEY v1.3.1 MODEL_SELECTION v1.6.2 bModelTest v1.3.3 BICEPS v1.1.2 lphybeast v1.3.0 starbeast3 v1.2.1 TreeStat2 v0.2.0 FixedTreeAnalysis v0.0.2 MultiTypeTree v8.3.0 CoalRe v1.0.4 SNAPP v1.6.1 contraband v1.0.2 bdtree v0.0.2 CodonSubstModels v2.0.1 BDMM v2.0.0 SCOTTI v3.0.0 phylonco v1.2.0 starbeast2 v1.0.0 ORC v1.2.1 MASTER v7.0.0 CubeVB v1.0.2 phylonco.lphybeast v1.2.1 BEAST_CLASSIC v1.6.4 feast v10.4.0 BEASTLabs v2.0.3 SSRanges v0.0.3 SA v2.1.1 SSRanges v0.0.1 BEAST.base v2.7.8 SRanges v0.1.1 BDSKY v1.5.1 MODEL_SELECTION v1.6.3 MM v1.2.0 BEAST.app v2.7.8 SSRanges v0.0.1    
+
+                    
+                    t331_first=0.907745968084783
+ t331_last=0
+ t357_first=0
+ t287_first=1.42178427333719
+ t287_last=1.16649067168421
+ t170_first=3.37538436660543
+ t170_last=1.69080944824964
+ t35_first=1.54457637795836
+ t35_last=1.45404442384233
+ t228_first=2.17681334150445
+ t368_first=0.53329250602759
+ t368_last=0
+ t251_first=0
+ t221_first=0.883131111248463
+ t135_first=0
+ t16_first=0
+ t362_first=0.192593131526058
+ t362_last=0
+ t340_first=0
+ t138_first=0.727776798413662
+ t130_first=2.50041176458734
+ t130_last=1.01963499421254
+ t319_first=1.29444604846057
+ t212_first=1.72536832932383
+ t118_first=1.37778868572786
+ t118_last=1.31812970410101
+ t323_first=0.482666647476854
+ t323_last=0.088204076894674
+ t237_first=1.73890377348289
+ t237_last=0.69077537120269
+ t288_first=1.27455614507198
+ t288_last=0
+ t168_first=0
+ t325_first=1.16085983771473
+ t325_last=0
+ t139_first=0
+ t317_first=0.212484439634083
+ t317_last=0
+ t311_first=0.35431788919505
+ t289_first=0
+ t137_first=0
+ t172_first=0.441384228781979
+ t172_last=0
+ t158_first=1.1678545398172
+ t158_last=1.15278646163642
+ t306_first=1.75795096228831
+ t306_last=0
+ t248_first=0.564523202814709
+ t132_first=0
+ t83_first=0
+ t291_first=0.199474649218019
+ t291_last=0
+ t103_first=0.046328087570147
+ t103_last=0
+ t190_first=0
+ t181_first=0.166173512295535
+ t181_last=0
+ t240_first=0
+ t150_first=0
+ t204_first=0.57415744409438
+ t312_first=0.790273122853923
+ t85_first=0
+ t41_first=0.169082742211819
+ t365_first=1.24544983011307
+ t365_last=1.09651643901733
+ t52_first=0.976568863959984
+ t52_last=0
+ t53_first=0
+ t283_first=0
+ t285_first=1.86971241352148
+ t285_last=0.936517011793198
+ t184_first=1.33065679410751
+ t30_first=0
+ t125_first=0
+ t36_first=0
+ t217_first=0
+ t342_first=0
+ t153_first=0.414413963261144
+ t153_last=0
+ t191_first=0.91366643247399
+ t305_first=1.03126006274353
+ t305_last=0
+ t47_first=1.7001306509838
+ t47_last=1.37498831735421
+ t148_first=0.944203286015329
+ t105_first=1.33379272108572
+ t105_last=0
+ t183_first=0.991338013741115
+ t183_last=0.32245056844994
+ t260_first=0
+ t241_first=0.399998745425798
+ t310_first=0
+ t182_first=0
+ t351_first=0.141999242439034
+ t351_last=0
+ t280_first=0
+ t270_first=0
+ t339_first=0.332753443409777
+ t339_last=0
+ t320_first=0.104322949890049
+ t335_first=0.493725219699413
+ t121_first=0
+ t363_first=0.257319538712065
+ t363_last=0
+ t44_first=0
+ t209_first=0.130684384231925
+ t329_first=0
+ t254_first=0
+ t177_first=0.009005291735443
+ t177_last=0
+ t297_first=0
+ t186_first=0
+ t34_first=0
+ t229_first=0
+ t292_first=0.420839522266761
+ t75_first=0.018982965940624
+ t75_last=0
+ t1_first=0.749031698796899
+ t1_last=0
+ t159_first=0
+ t303_first=1.51197527162731
+ t303_last=1.22971585439518
+ t96_first=2.13802028088805
+ t96_last=0.449255502495411
+ t31_first=0
+ t9_first=0
+ t133_first=0
+ t371_first=0.938528553582729
+ t371_last=0
+ t111_first=0
+ t154_first=0
+ t304_first=0.058887452130922
+ t304_last=0
+ t60_first=0
+ t256_first=0
+ t282_first=0
+ t51_first=0.313616700645775
+ t364_first=0
+ t250_first=0
+ t245_first=3.65329117167895
+ t245_last=1.47862180508673
+ t266_first=1.78620543580784
+ t266_last=1.70137597516103
+ t278_first=0
+ t195_first=1.24086306002212
+ t195_last=0.713427786843344
+ t63_first=0.8971301545389
+ t63_last=0
+ t40_first=0
+ t131_first=1.34649507109663
+ t131_last=0.91172859246033
+ t58_first=0.79112984275058
+ t142_first=1.10694634035768
+ t346_first=1.53381513125461
+ t346_last=1.47864997822098
+ t49_first=1.2425765527878
+ t87_first=0.121924934373422
+ t87_last=0
+ t308_first=0
+ t146_first=1.54531666263938
+ t369_first=1.56939236455751
+ t114_first=0.094009945119008
+ t114_last=0
+ t124_first=0
+ t33_first=0.27059228767151
+ t33_last=0
+ t315_first=0.104861240871028
+ t315_last=0
+ t197_first=1.17285887058824
+ t330_first=1.77078886446543
+ t330_last=0
+ t215_first=0.676094524573898
+ t215_last=0
+ t309_first=0.123545408760021
+ t24_first=1.13746683917102
+ t123_first=0.923960256249813
+ t27_first=0.312793289833835
+ t259_first=0
+ t29_first=0
+ t155_first=0.380791330024613
+ t350_first=0
+ t302_first=0
+ t6_first=0.472471195948283
+ t6_last=0.059224089365318
+ t98_first=0.39748567257482
+ t98_last=0
+ t56_first=0.615288713132565
+ t56_last=0.251917750124647
+ t294_first=1.76796650723554
+ t294_last=0.924769992940128
+ t4_first=1.91913749254309
+ t4_last=0
+ t187_first=0
+ t76_first=0
+ t255_first=0
+ t126_first=0
+ t203_first=0
+ t64_first=0
+ t274_first=0.401217381004042
+ t274_last=0
+ t196_first=0.688448677980733
+ t196_last=0
+ t332_first=0
+ t359_first=0.096837706319797
+ t359_last=0
+ t90_first=0
+ t233_first=0.068537923235465
+ t233_last=0
+ t349_first=0
+ t264_first=0
+ t169_first=0
+ t341_first=0
+ t86_first=0
+ t316_first=0
+ t15_first=0.590111443310901
+ t318_first=0.149907900651549
+ t318_last=0
+ t246_first=1.51787195424549
+ t301_first=1.11435685786244
+ t301_last=0
+ t32_first=0.706026135671684
+ t275_first=0.570106922177222
+ t275_last=0
+ t80_first=0.875271120609553
+ t81_first=0
+ t198_first=0.212811542618117
+ t198_last=0
+ t225_first=0.932415596442298
+ t225_last=0
+ t89_first=0
+ t82_first=0.258628173958293
+ t82_last=0
+ t163_first=0.736292869343545
+ t61_first=1.51721269320563
+ t367_first=1.73989215749316
+ t367_last=1.30826654657722
+ t277_first=0.861083703949639
+ t91_first=0
+ t152_first=1.48290184582584
+ t152_last=0.966193920142567
+ t281_first=0
+ t262_first=0
+ t337_first=0
+ t88_first=0.645624641285835
+ t14_first=0.163840120671789
+ t14_last=0
+ t355_first=0
+ t136_first=0.17534956302046
+ t136_last=0
+ t104_first=0.405424101886704
+ t104_last=0
+ t127_first=0
+ t202_first=0.20826164355466
+ t202_last=0
+ t128_first=0
+ t258_first=0
+ t218_first=0.145222257832079
+ t218_last=0
+ t213_first=0.394836741059937
+ t268_first=0
+ t106_first=0
+ t344_first=1.38995062301866
+ t344_last=1.14324188808557
+ t299_first=0.240951206501763
+ t211_first=0
+ t284_first=0
+ t267_first=0.645776627135053
+ t267_last=0.139721777200914
+ t238_first=0
+ t372_first=1.23882820471903
+ t372_last=0
+ t141_first=0
+ t12_first=0
+ t352_first=0
+ t227_first=0.155816752738732
+ t227_last=0
+ t232_first=0.360609370749445
+ t232_last=0
+ t50_first=0.870506397681311
+ t50_last=0
+ t373_first=0.126206464006322
+ t373_last=0
+ t286_first=0.272876311788942
+ t71_first=0
+ t19_first=0
+ t84_first=0
+ t224_first=0
+ t143_first=0.929191086385195
+ t5_first=0.740237894769724
+ t5_last=0
+ t208_first=0.118263122436924
+ t149_first=0.276768056466217
+ t205_first=0.376024436399049
+ t205_last=0
+ t26_first=0.851615670379637
+ t26_last=0.060826573350576
+ t230_first=0.203628880908171
+ t230_last=0
+ t99_first=1.16565705643136
+ t99_last=0.879595197075864
+ t189_first=0.57677351942709
+ t73_first=0.809554759980054
+ t162_first=2.09724613833398
+ t358_first=1.30168066779152
+ t358_last=0.441501038566264
+ t314_first=0
+ t252_first=0
+ t77_first=0.203051394020408
+ t77_last=0
+ t354_first=0
+ t236_first=0.454942230326139
+ t236_last=0
+ t173_first=0.25737262778717
+ t300_first=1.82749967835844
+ t300_last=0.168375618522988
+ t219_first=0
+ t22_first=0.409232749330254
+ t22_last=0
+ t151_first=0
+ t178_first=0.625059194630013
+ t178_last=0
+ t107_first=0.321906991498892
+ t338_first=0.12413408471197
+ t338_last=0
+ t234_first=0
+ t109_first=0.25879274471663
+ t109_last=0
+ t179_first=0
+ t97_first=1.67654768610373
+ t97_last=1.09384444099851
+ t257_first=1.3117858181113
+ t257_last=0
+ t231_first=0.083181257804097
+ t231_last=0
+ t102_first=0.027577442309294
+ t102_last=0
+ t295_first=0
+ t94_first=0.595070033342783
+ t353_first=0.530517008898098
+ t353_last=0
+ t343_first=0.909010667120224
+ t343_last=0
+ t147_first=0
+ t271_first=0
+ t298_first=0.004827464204554
+ t298_last=0
+ t370_first=0.338648605311111
+ t370_last=0
+ t37_first=0.161346487581589
+ t37_last=0
+ t322_first=0.31990423038257
+ t322_last=0
+ t222_first=0.085176693692789
+ t222_last=0
+ t92_first=0.719219814862416
+ t92_last=0.675792319123269
+ t78_first=1.22762738561687
+ t78_last=1.1235029998998
+ t62_first=2.21903557053265
+ t171_first=1.93173506748933
+ t214_first=2.44099545508715
+                
+  Using ambiguities in tree likelihood.
+  Ignoring character uncertainty in tree likelihood.
+  With 726 unique site patterns.
+  Using rescaling scheme : dynamic
+  Using ambiguities in tree likelihood.
+  Ignoring character uncertainty in tree likelihood.
+  With 169 unique site patterns.
+  Using rescaling scheme : dynamic
+java.lang.NullPointerException: Cannot invoke "beast.base.evolution.substitutionmodel.EigenDecomposition.getEigenVectors()" because "ed" is null
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.setUpSubstModel(BeagleTreeLikelihood.java:534)
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.initialize(BeagleTreeLikelihood.java:424)
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.initAndValidate(BeagleTreeLikelihood.java:107)
+	at beast.base.core.BEASTInterface.initByName(BEASTInterface.java:109)
+	at beast.base.evolution.likelihood.TreeLikelihood.initAndValidate(TreeLikelihood.java:172)
+	at beast.base.parser.XMLParser.initBEASTObjects(XMLParser.java:518)
+	at beast.base.parser.XMLParser.parse(XMLParser.java:681)
+	at beast.base.parser.XMLParser.parseFile(XMLParser.java:347)
+	at beastfx.app.beast.BeastMCMC.parseArgs(BeastMCMC.java:235)
+	at beastfx.app.beast.BeastMain.main(BeastMain.java:462)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at javafx.graphics/com.sun.javafx.application.LauncherImpl.launchApplicationWithArgs(LauncherImpl.java:464)
+	at javafx.graphics/com.sun.javafx.application.LauncherImpl.launchApplication(LauncherImpl.java:364)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/sun.launcher.LauncherHelper$FXHelper.main(LauncherHelper.java:1099)
+Turning on scaling to prevent numeric instability 1.0201
+WARNING: If nothing seems to be happening on screen this is because none of the loggers give feedback to screen.
+Writing file /home/ket581/skyline/SUMMER/skyline-SRFBD-validation/runs/run_27/inf/144/sRanges.42.log
+Writing file /home/ket581/skyline/SUMMER/skyline-SRFBD-validation/runs/run_27/inf/144/sRanges.42.trees
+End likelihood: -14775.755739723641

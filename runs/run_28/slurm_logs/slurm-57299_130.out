@@ -1,0 +1,126 @@
+Run: run_28  Task: 130  Node: mathdora  Started: Tue  1 Dec 00:47:55 NZDT 2026
+Xvfb running on display :18 (pid 2438213)
+Attempt 1/5  seed 42  scaling always: false  Tue  1 Dec 00:47:55 NZDT 2026
+
+                   BEAST v2.7.8 Prerelease, 2002-2025
+             Bayesian Evolutionary Analysis Sampling Trees
+                       Designed and developed by
+ Remco Bouckaert, Alexei J. Drummond, Andrew Rambaut & Marc A. Suchard
+                                    
+                   Centre for Computational Evolution
+                         University of Auckland
+                       r.bouckaert@auckland.ac.nz
+                        alexei@cs.auckland.ac.nz
+                                    
+                   Institute of Evolutionary Biology
+                        University of Edinburgh
+                           a.rambaut@ed.ac.uk
+                                    
+                    David Geffen School of Medicine
+                 University of California, Los Angeles
+                           msuchard@ucla.edu
+                                    
+                      Downloads, Help & Resources:
+                           http://beast2.org/
+                                    
+  Source code distributed under the GNU Lesser General Public License:
+                   http://github.com/CompEvol/beast2
+                                    
+                           BEAST developers:
+   Alex Alekseyenko, Trevor Bedford, Erik Bloomquist, Joseph Heled, 
+ Sebastian Hoehna, Denise Kuehnert, Philippe Lemey, Wai Lok Sibon Li, 
+Gerton Lunter, Sidney Markowitz, Vladimir Minin, Michael Defoin Platel, 
+          Oliver Pybus, Tim Vaughan, Chieh-Hsi Wu, Walter Xie
+                                    
+                               Thanks to:
+          Roald Forsberg, Beth Shapiro and Korbinian Strimmer
+
+Random number seed: 42
+
+t25_first = 0 (0.0)
+t9_first = 0 (0.0)
+t2_first = 0 (0.0)
+t5_first = 0 (0.0)
+t39_first = 0.651423575312459 (0.651423575312459)
+t33_first = 0 (0.0)
+t23_first = 0 (0.0)
+t22_first = 0.429248752421413 (0.429248752421413)
+t29_first = 0.038256441817129 (0.038256441817129)
+t27_first = 1.99612949503746 (1.99612949503746)
+34 more...
+debugging tree
+(((((((((((((((((((((((((((((((((((((((((((0:1.0,1:1.0)44:1.0,2:2.0)45:1.0,3:3.0)46:1.0,4:3.348576424687541)47:1.0,5:5.0)48:1.0,6:6.0)49:1.0,7:6.5707512475785865)50:1.0,8:7.961743558182871)51:1.0,9:7.00387050496254)52:1.0,10:7.455443216695031)53:1.0,11:11.0)54:1.0,12:11.735541034076624)55:1.0,13:13.0)56:1.0,14:14.0)57:1.0,15:15.0)58:1.0,16:16.0)59:1.0,17:17.0)60:1.0,18:18.0)61:1.0,19:19.0)62:1.0,20:20.0)63:1.0,21:21.0)64:1.0,22:22.0)65:1.0,23:23.0)66:1.0,24:24.0)67:1.0,25:25.0)68:1.0,26:26.0)69:1.0,27:27.0)70:1.0,28:27.07808313897715)71:1.0,29:29.0)72:1.0,30:30.0)73:1.0,31:31.0)74:1.0,32:32.0)75:1.0,33:33.0)76:1.0,34:34.0)77:1.0,35:35.0)78:1.0,36:35.69474046784647)79:1.0,37:37.0)80:1.0,38:36.50005969359903)81:1.0,39:39.0)82:1.0,40:38.92681694381612)83:1.0,41:41.0)84:1.0,42:42.0)85:1.0,43:43.0)86:0.0
+debugging tree
+(10:0.018077667121067176,(((((((((8:0.008193611498256266,(((5:0.0010958889315802176,((16:2.9873173717952955E-4,35:2.9873173717952955E-4)44:2.627083251249807E-4,((32:2.2953549470095634E-4,18:2.2953549470095634E-4)45:2.8156108278723404E-4,((20:1.2104126802981515E-4,0:1.2104126802981515E-4)46:2.4016949535582096E-4,(33:7.470954698814699E-5,19:7.470954698814699E-5)47:2.865012163974891E-4)48:1.4988581410255424E-4)49:5.0343484816319905E-5)50:5.344488692757074E-4)51:0.003227087309494402,(((21:0.0012199356207129562,(34:1.6954433421532725E-4,(30:1.6421510683580504E-5,23:1.6421510683580504E-5)52:1.5312282353174676E-4)53:0.001050391286497629)54:7.252542608135624E-4,27:0.0019451898815265186)55:0.001324642929433179,(15:4.0634130947351176E-4,3:4.0634130947351176E-4)56:0.002863491501486186)57:0.0010531434301149219)58:0.003303692510863582,(((((((42:2.533035574024478E-5,2:2.533035574024478E-5)59:3.2326717625910705E-4,26:3.485975319993518E-4)60:4.7938692599409216E-4,11:8.27984457993444E-4)61:5.4450683632968E-4,31:0.001372491294323124)62:0.0018690244810342601,(24:2.3411127467388933E-4,(1:1.596026631062994E-4,22:1.596026631062994E-4)63:7.450861156758993E-5)64:0.0030074045006834946)65:0.0021669437446081743,(25:7.560885220997045E-5,43:7.560885220997045E-5)66:0.005332850667755588)67:0.0012882482637787962,(14:0.005185472910230565,(6:2.480960288507636E-5,17:2.480960288507636E-5)68:0.005160663307345489)69:0.0015112348735137893)70:9.299609681938468E-4)71:0.03882338456344706)72:0.22635150032947737,(13:0.264458965923377,12:0.0)73:0.008342587721485661)74:0.04148396570273194,(37:0.305259532153527,36:0.0)75:0.009025987194067553)76:0.12176390089621353,7:0.006800667822395079)77:0.22034368967857387,4:0.004969534609922999)78:0.270288390723157,(29:0.92191686102285,28:0.0)79:0.004764639622689026)80:0.14742497801600385,(41:1.07318305618388,40:0.0)81:9.234224776628608E-4)82:0.43317221639748116,(39:1.49994030640097,38:0.0)83:0.007338388658054029)84:0.4899671328536519,9:0.001116332875215953)85:0.5653886225133611)86:0.0
+birth death sampling debugging
+Alignment(dna_alignment)
+  44 taxa
+  1000 sites
+  261 patterns
+
+  Using BEAGLE version: 4.0.1 (PRE-RELEASE) resource 0: CPU (x86_64)
+    with instance flags:  PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU
+Alignment(morph_alignment)
+  44 taxa
+  200 sites
+  75 patterns
+
+  Using BEAGLE version: 4.0.1 (PRE-RELEASE) resource 0: CPU (x86_64)
+    with instance flags:  PRECISION_DOUBLE COMPUTATION_SYNCH EIGEN_REAL SCALING_MANUAL SCALERS_RAW VECTOR_SSE THREADING_NONE PROCESSOR_CPU FRAMEWORK_CPU
+TreeLikelihood(morphTreeLikelihood) uses BeerLikelihoodCore
+  Alignment(morph_alignment): [taxa, patterns, sites] = [44, 75, 200]
+===============================================================================
+Citations for this model:
+
+Bouckaert, Remco, Timothy G. Vaughan, Joëlle Barido-Sottani, Sebastián Duchêne, Mathieu Fourment, 
+Alexandra Gavryushkina, Joseph Heled, Graham Jones, Denise Kühnert, Nicola De Maio, Michael Matschiner, 
+Fábio K. Mendes, Nicola F. Müller, Huw A. Ogilvie, Louis du Plessis, Alex Popinga, Andrew Rambaut, 
+David Rasmussen, Igor Siveroni, Marc A. Suchard, Chieh-Hsi Wu, Dong Xie, Chi Zhang, Tanja Stadler, 
+Alexei J. Drummond 
+  BEAST 2.5: An advanced software platform for Bayesian evolutionary analysis. 
+  PLoS computational biology 15, no. 4 (2019): e1006650.
+
+Stadler, T., Kuehnert, D., Bonhoeffer, S., and Drummond, A. J. (2013):
+ Birth-death skyline plot reveals temporal changes of
+ epidemic spread in HIV and hepatitis C virus (HCV). PNAS 110(1): 228–33.
+If sampled ancestors are used then please also cite: Gavryushkina A, Welch D, Stadler T, Drummond AJ (2014) 
+Bayesian inference of sampled ancestor trees for epidemiology and fossil calibration. 
+PLoS Comput Biol 10(12): e1003919. doi:10.1371/journal.pcbi.1003919
+
+Stadler T, Gavryushkina A, Warnock RCM, Drummond AJ, Heath TA (2017) 
+The fossilized birth-death model under different types of speciation
+
+Gavryushkina A, Warnock RCM, Drummond AJ, Heath TA, Stadler T (2017) 
+Bayesian total-evidence dating under the fossilized birth-death model with stratigraphic ranges.
+
+Lewis, P. O. (2001). 
+A likelihood approach to estimating phylogeny from discrete morphological character data. 
+Systematic biology, 50(6), 913-925.
+
+===============================================================================
+Start likelihood: -15612.31880851155 
+
+Operator                                                                          Tuning    #accept    #reject      Pr(m)  Pr(acc|m)
+ScaleOperator(netDiversificatonOperator)                                         0.64459     550064    1851290    0.04808    0.22906 
+ScaleOperator(turnOverOperator)                                                  0.41690     583120    1823436    0.04808    0.24230 
+ScaleOperator(samplingProportionOperator)                                        0.33797     540174    1864960    0.04808    0.22459 
+ScaleOperator(rhoOperator)                                                       0.52479     400735    2002919    0.04808    0.16672 
+ScaleOperator(clockRateScaler_dna)                                               0.70853     340668    1101597    0.02885    0.23620 
+ScaleOperator(clockRateScaler_morph)                                             0.51521     353966    1091456    0.02885    0.24489 
+sr.evolution.operators.SRWilsonBalding(SRWilsonBalding)                                -      76381    9536234    0.19231    0.00795 
+sr.evolution.operators.LeftRightChildSwap(LeftRightChildSwap)                          -    2380143      24147    0.04808    0.98996 
+sr.evolution.operators.SRLeafToSampledAncestorJump(LeafToSampledAncestorJump)          -     470504    9144584    0.19231    0.04893 
+sa.evolution.operators.SAUniform(unknown)                                              -    3853022    5763250    0.19231    0.40068 
+sa.evolution.operators.SAScaleOperator(SATreeRootScaler)                         0.66453     207956    1232638    0.02885    0.14435 
+sa.evolution.operators.SAScaleOperator(treeScaler)                               0.07648      25436    4781321    0.09615    0.00529 Try setting scaleFactor to about 0.277
+
+     Tuning: The value of the operator's tuning parameter, or '-' if the operator can't be optimized.
+    #accept: The total number of times a proposal by this operator has been accepted.
+    #reject: The total number of times a proposal by this operator has been rejected.
+      Pr(m): The probability this operator is chosen in a step of the MCMC (i.e. the normalized weight).
+  Pr(acc|m): The acceptance probability (#accept as a fraction of the total proposals for this operator).
+
+
+Total calculation time: 2372.216 seconds
+Done!
+Finished: Tue  1 Dec 01:27:29 NZDT 2026  Exit status: 0  Seed: 42  Scaling always: false

@@ -1,0 +1,18 @@
+"Parameter","HPD coverage"
+"diversificationRate1",0.920245398773006
+"diversificationRate2",0.98159509202454
+"diversificationRate3",0.94478527607362
+"diversificationRate4",0.920245398773006
+"turnover1",0.969325153374233
+"turnover2",0.969325153374233
+"turnover3",0.950920245398773
+"turnover4",0.950920245398773
+"samplingProportion1",0.96319018404908
+"samplingProportion2",0.957055214723926
+"samplingProportion3",0.950920245398773
+"samplingProportion4",0.957055214723926
+"samplingAtPresentProb",0.926380368098159
+"mrca",0.969325153374233
+"origin",1
+"clockRateDNA",0.957055214723926
+"clockRateMorph",0.969325153374233

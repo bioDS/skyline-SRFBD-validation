@@ -1,0 +1,18 @@
+"Parameter","Average relative HPD width"
+"diversificationRate1",0.233535428630167
+"diversificationRate2",0.234541952212079
+"diversificationRate3",0.235942627930878
+"diversificationRate4",0.239408960947085
+"turnover1",0.694070972913271
+"turnover2",0.863834146311868
+"turnover3",0.945726104394543
+"turnover4",1.12609240883716
+"samplingProportion1",0.808775059329642
+"samplingProportion2",1.03352035786732
+"samplingProportion3",1.08097887603873
+"samplingProportion4",1.10867231377163
+"samplingAtPresentProb",0.293652590657034
+"mrca",0.131010000987454
+"origin",0
+"clockRateDNA",0.379526332274275
+"clockRateMorph",0.616203785080575

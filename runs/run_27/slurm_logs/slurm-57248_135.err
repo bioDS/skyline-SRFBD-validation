@@ -1,0 +1,276 @@
+Setting number of threads to 2
+File: ssRanges_inference.xml seed: 42 threads: 2
+Unexpected behavior may follow!
+Unexpected behavior may follow!
+Unexpected behavior may follow!
+Loading package flc v1.2.0 feast v10.6.0 BEASTLabs v2.0.3 phylodynamics v1.4.0 SA v2.1.1 BEAST.app v2.7.8 NS v1.2.2 BDSKY v1.5.1 MM v1.2.1 PIQMEE v1.1.0 CCD v1.0.3 SRanges v0.1.3 MSBD v2.0.5 Recombination v1.0.1 CoupledMCMC v1.2.2 Mascot v3.0.7 Babel v0.4.2 SpeciesNetwork v1.0.0 ClaDS v2.1.2 LPhyBeastExt v1.0.0 BEAST.base v2.7.8 SSM v1.2.2 GEO_SPHERE v1.4.2 SSRanges v0.0.3 EpiInf v8.0.0 STACEY v1.3.1 MODEL_SELECTION v1.6.2 bModelTest v1.3.3 BICEPS v1.1.2 lphybeast v1.3.0 starbeast3 v1.2.1 TreeStat2 v0.2.0 FixedTreeAnalysis v0.0.2 MultiTypeTree v8.3.0 CoalRe v1.0.4 SNAPP v1.6.1 contraband v1.0.2 bdtree v0.0.2 CodonSubstModels v2.0.1 BDMM v2.0.0 SCOTTI v3.0.0 phylonco v1.2.0 starbeast2 v1.0.0 ORC v1.2.1 MASTER v7.0.0 CubeVB v1.0.2 phylonco.lphybeast v1.2.1 BEAST_CLASSIC v1.6.4 feast v10.4.0 BEASTLabs v2.0.3 SSRanges v0.0.3 SA v2.1.1 SSRanges v0.0.1 BEAST.base v2.7.8 SRanges v0.1.1 BDSKY v1.5.1 MODEL_SELECTION v1.6.3 MM v1.2.0 BEAST.app v2.7.8 SSRanges v0.0.1    
+
+                    
+                    t75_first=2.87780885404635
+ t154_first=1.58807797566988
+ t154_last=0
+ t24_first=0
+ t124_first=0
+ t200_first=0.43993888725998
+ t200_last=0
+ t83_first=0
+ t206_first=0.80240572121294
+ t206_last=0
+ t159_first=0.664391968399287
+ t159_last=0
+ t196_first=0
+ t122_first=0
+ t134_first=0
+ t12_first=2.02504768472
+ t12_last=1.2283972282894
+ t157_first=0
+ t175_first=0
+ t47_first=1.2174158921543
+ t47_last=0
+ t16_first=0
+ t17_first=0
+ t125_first=1.85543696446103
+ t125_last=1.7150191336647
+ t49_first=1.90696129357874
+ t49_last=0
+ t128_first=0
+ t176_first=0
+ t236_first=0
+ t237_first=0
+ t185_first=0
+ t217_first=0.456646391875151
+ t217_last=0
+ t25_first=1.00946547162351
+ t78_first=1.02670412882873
+ t78_last=0
+ t201_first=0
+ t96_first=0.397752649841284
+ t96_last=0
+ t191_first=0
+ t60_first=0
+ t199_first=0
+ t173_first=0
+ t189_first=0
+ t164_first=0.325012189801783
+ t164_last=0
+ t110_first=2.6883538624623
+ t110_last=2.40876821288028
+ t100_first=1.62615452311002
+ t100_last=0
+ t4_first=0.115268011459734
+ t4_last=0
+ t19_first=0
+ t72_first=0
+ t26_first=0
+ t235_first=0
+ t188_first=1.495434294238
+ t188_last=0.864124793103449
+ t127_first=0
+ t131_first=0.614598754793407
+ t131_last=0
+ t156_first=0
+ t43_first=0.319156521271716
+ t103_first=0
+ t211_first=0
+ t241_first=0
+ t149_first=0
+ t222_first=0
+ t54_first=0
+ t76_first=0
+ t39_first=0
+ t121_first=0
+ t9_first=0
+ t183_first=0
+ t190_first=0
+ t37_first=0
+ t216_first=0
+ t161_first=0
+ t242_first=1.22845652793638
+ t242_last=0
+ t42_first=1.50509242960835
+ t42_last=0
+ t28_first=0.909882820444183
+ t63_first=1.30828054417029
+ t63_last=0
+ t129_first=0
+ t123_first=0
+ t160_first=0
+ t58_first=0
+ t86_first=0
+ t71_first=1.67143758113712
+ t71_last=1.57299012012706
+ t109_first=1.52037980574898
+ t108_first=3.38980466437317
+ t5_first=2.79709583399069
+ t5_last=2.06902890643247
+ t152_first=2.08244623917569
+ t152_last=1.73954962194111
+ t87_first=2.79732239274482
+ t87_last=1.1002806473989
+ t167_first=1.92053759742437
+ t113_first=2.33648878594609
+ t113_last=1.95242919564353
+ t126_first=0
+ t221_first=0
+ t202_first=0.545810756130024
+ t202_last=0
+ t169_first=0
+ t234_first=1.60519998171367
+ t234_last=1.56950854463503
+ t223_first=0.347476622806815
+ t223_last=0
+ t79_first=1.89474521763623
+ t79_last=1.20692162378691
+ t53_first=0
+ t181_first=0
+ t224_first=0
+ t8_first=0
+ t165_first=0
+ t90_first=0
+ t214_first=0
+ t179_first=0.015014155427402
+ t179_last=0
+ t168_first=0
+ t48_first=0
+ t6_first=0
+ t68_first=0
+ t208_first=1.4783392836705
+ t208_last=0
+ t107_first=0
+ t177_first=1.1120709733434
+ t177_last=0
+ t170_first=1.01268696245522
+ t170_last=0
+ t203_first=1.50550223639174
+ t203_last=1.19902801002131
+ t82_first=1.16105157672768
+ t82_last=0
+ t1_first=1.23839797028933
+ t1_last=0.201216509904566
+ t40_first=0
+ t213_first=0
+ t67_first=0
+ t88_first=2.55665166846761
+ t88_last=1.43523553757531
+ t233_first=1.45680056506719
+ t73_first=1.1341315694688
+ t73_last=0
+ t180_first=0.111684542375382
+ t180_last=0
+ t36_first=0
+ t23_first=1.43639047093632
+ t23_last=0
+ t239_first=2.83594645466656
+ t239_last=1.28510564814772
+ t50_first=0
+ t142_first=0
+ t57_first=2.21743631674116
+ t57_last=1.04769766726531
+ t162_first=1.17234909269857
+ t162_last=0
+ t207_first=0.0379218394163
+ t147_first=0
+ t148_first=0
+ t143_first=0
+ t20_first=0
+ t144_first=0
+ t220_first=0
+ t3_first=1.49904703353043
+ t3_last=1.29535568346483
+ t10_first=0
+ t81_first=0
+ t133_first=1.3680558942862
+ t133_last=1.11200295523311
+ t135_first=1.14869264746433
+ t135_last=0
+ t95_first=0
+ t171_first=0
+ t91_first=0
+ t209_first=1.51437166372871
+ t132_first=2.27521230940858
+ t228_first=1.98795825017795
+ t228_last=1.94867838536331
+ t166_first=1.06146390037611
+ t166_last=0
+ t192_first=0.579417738462452
+ t192_last=0
+ t158_first=0
+ t89_first=0
+ t230_first=0.56555483575348
+ t55_first=0
+ t30_first=0
+ t66_first=0
+ t99_first=0
+ t172_first=0.14103923421641
+ t172_last=0
+ t84_first=0
+ t141_first=0
+ t150_first=0
+ t130_first=0.722370294822893
+ t70_first=0
+ t65_first=1.40289168100337
+ t85_first=1.3753972150268
+ t85_last=0.122787876985968
+ t105_first=0
+ t140_first=0
+ t182_first=0
+ t111_first=0
+ t243_first=1.53497827495448
+ t243_last=0
+ t205_first=0
+ t45_first=1.35135342273556
+ t178_first=1.7348063447326
+ t178_last=1.52048791531258
+ t101_first=2.51453053454361
+ t101_last=1.21174273549335
+ t193_first=0
+ t62_first=0
+ t151_first=0
+ t33_first=2.0021442234443
+ t33_last=1.69375153584406
+ t31_first=1.16326257994551
+ t31_last=0
+ t22_first=0
+ t117_first=0
+ t98_first=1.6758469994235
+ t98_last=0
+ t93_first=0
+ t186_first=2.71996759852043
+ t64_first=2.5336494982342
+ t226_first=3.30890104151352
+                
+  Using ambiguities in tree likelihood.
+  Ignoring character uncertainty in tree likelihood.
+  With 663 unique site patterns.
+  Using rescaling scheme : dynamic
+  Using ambiguities in tree likelihood.
+  Ignoring character uncertainty in tree likelihood.
+  With 147 unique site patterns.
+  Using rescaling scheme : dynamic
+java.lang.NullPointerException: Cannot invoke "beast.base.evolution.substitutionmodel.EigenDecomposition.getEigenVectors()" because "ed" is null
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.setUpSubstModel(BeagleTreeLikelihood.java:534)
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.initialize(BeagleTreeLikelihood.java:424)
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.initAndValidate(BeagleTreeLikelihood.java:107)
+	at beast.base.core.BEASTInterface.initByName(BEASTInterface.java:109)
+	at beast.base.evolution.likelihood.TreeLikelihood.initAndValidate(TreeLikelihood.java:172)
+	at beast.base.parser.XMLParser.initBEASTObjects(XMLParser.java:518)
+	at beast.base.parser.XMLParser.parse(XMLParser.java:681)
+	at beast.base.parser.XMLParser.parseFile(XMLParser.java:347)
+	at beastfx.app.beast.BeastMCMC.parseArgs(BeastMCMC.java:235)
+	at beastfx.app.beast.BeastMain.main(BeastMain.java:462)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at javafx.graphics/com.sun.javafx.application.LauncherImpl.launchApplicationWithArgs(LauncherImpl.java:464)
+	at javafx.graphics/com.sun.javafx.application.LauncherImpl.launchApplication(LauncherImpl.java:364)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/sun.launcher.LauncherHelper$FXHelper.main(LauncherHelper.java:1099)
+Turning on scaling to prevent numeric instability 1.0201
+WARNING: If nothing seems to be happening on screen this is because none of the loggers give feedback to screen.
+Writing file /home/ket581/skyline/SUMMER/skyline-SRFBD-validation/runs/run_27/inf/135/sRanges.42.log
+Writing file /home/ket581/skyline/SUMMER/skyline-SRFBD-validation/runs/run_27/inf/135/sRanges.42.trees
+End likelihood: -12076.163283895025

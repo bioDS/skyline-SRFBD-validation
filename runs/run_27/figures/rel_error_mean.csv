@@ -1,0 +1,18 @@
+"Parameter","Relative Error at Means"
+"diversificationRate1",0.0625304893340822
+"diversificationRate2",0.0533252069494269
+"diversificationRate3",0.0625174879782944
+"diversificationRate4",0.0633368191878769
+"turnover1",0.152885310509419
+"turnover2",0.204576999829772
+"turnover3",0.221128045351929
+"turnover4",0.280307754952756
+"samplingProportion1",0.174277747418693
+"samplingProportion2",0.264050574527105
+"samplingProportion3",0.277192420268192
+"samplingProportion4",0.27236580015603
+"samplingAtPresentProb",0.074734877301366
+"mrca",0.0327095393215689
+"origin",0
+"clockRateDNA",0.0650848910094311
+"clockRateMorph",0.120129555066544

@@ -1,0 +1,14 @@
+/runs/*
+!/runs/run_27/
+!/runs/run_28/
+/CCD/
+/runs/run_27/inf/52/sRanges.42.trees
+/runs/run_27/inf/93/sRanges.42.trees
+/runs/run_27/inf/189/sRanges.42.trees
+/runs/run_28/inf/200/sRanges.42.trees
+/runs/run_28/inf/57/sRanges.42.trees
+/runs/run_28/inf/27/sRanges.42.trees
+/runs/run_28/inf/85/sRanges.42.trees
+/runs/run_28/inf/90/sRanges.42.trees
+/runs/run_28/inf/146/sRanges.42.trees
+/runs/run_2[78]/inf/*/*.trees*

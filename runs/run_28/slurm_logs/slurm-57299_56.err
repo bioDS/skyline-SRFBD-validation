@@ -1,0 +1,208 @@
+Setting number of threads to 2
+File: ssRanges_inference.xml seed: 42 threads: 2
+Unexpected behavior may follow!
+Unexpected behavior may follow!
+Unexpected behavior may follow!
+Loading package flc v1.2.0 feast v10.6.0 BEASTLabs v2.0.3 phylodynamics v1.4.0 SA v2.1.1 BEAST.app v2.7.8 NS v1.2.2 BDSKY v1.5.1 MM v1.2.1 PIQMEE v1.1.0 CCD v1.0.3 SRanges v0.1.3 MSBD v2.0.5 Recombination v1.0.1 CoupledMCMC v1.2.2 Mascot v3.0.7 Babel v0.4.2 SpeciesNetwork v1.0.0 ClaDS v2.1.2 LPhyBeastExt v1.0.0 BEAST.base v2.7.8 SSM v1.2.2 GEO_SPHERE v1.4.2 SSRanges v0.0.3 EpiInf v8.0.0 STACEY v1.3.1 MODEL_SELECTION v1.6.2 bModelTest v1.3.3 BICEPS v1.1.2 lphybeast v1.3.0 starbeast3 v1.2.1 TreeStat2 v0.2.0 FixedTreeAnalysis v0.0.2 MultiTypeTree v8.3.0 CoalRe v1.0.4 SNAPP v1.6.1 contraband v1.0.2 bdtree v0.0.2 CodonSubstModels v2.0.1 BDMM v2.0.0 SCOTTI v3.0.0 phylonco v1.2.0 starbeast2 v1.0.0 ORC v1.2.1 MASTER v7.0.0 CubeVB v1.0.2 phylonco.lphybeast v1.2.1 BEAST_CLASSIC v1.6.4 feast v10.4.0 BEASTLabs v2.0.3 SSRanges v0.0.3 SA v2.1.1 SSRanges v0.0.1 BEAST.base v2.7.8 SRanges v0.1.1 BDSKY v1.5.1 MODEL_SELECTION v1.6.3 MM v1.2.0 BEAST.app v2.7.8 SSRanges v0.0.1    
+
+                    
+                    t66_first=3.24522619041884
+ t10_first=0.715759785662937
+ t10_last=0.641495489408616
+ t118_first=0.067588057103918
+ t118_last=0
+ t97_first=0.02077387602565
+ t97_last=0
+ t83_first=1.40519690160456
+ t83_last=0.45105406551579
+ t13_first=0.558244473382563
+ t13_last=0
+ t39_first=0.352456160918586
+ t110_first=0.306624374862815
+ t110_last=0
+ t43_first=0.86664837139968
+ t43_last=0.138372288006472
+ t25_first=0.25926137152
+ t25_last=0
+ t55_first=0
+ t104_first=0.177911838769742
+ t104_last=0
+ t67_first=0
+ t48_first=0
+ t72_first=0
+ t107_first=0.344197383200519
+ t62_first=1.20999327889739
+ t106_first=0.942975121353081
+ t106_last=0.494152399450205
+ t102_first=0.776163162962655
+ t102_last=0.582748856929014
+ t37_first=0.7553081785818
+ t73_first=0.29911248968265
+ t73_last=0
+ t30_first=0
+ t103_first=0
+ t11_first=0.342171086873165
+ t9_first=0.455345288969744
+ t9_last=0.019885467607631
+ t109_first=0.111657383851169
+ t109_last=0
+ t44_first=0.190782159061818
+ t44_last=0
+ t38_first=0
+ t15_first=0
+ t111_first=0.665011633436811
+ t111_last=0.570628361664628
+ t1_first=0.592197143645061
+ t24_first=1.00768180203674
+ t65_first=0.993795112040654
+ t65_last=0.331674731426301
+ t20_first=0.312117009604411
+ t87_first=0.354407673110247
+ t87_last=0.342976629420349
+ t64_first=1.08559487290043
+ t64_last=1.08534420747587
+ t81_first=0.968849721689146
+ t81_last=0.811205114757449
+ t51_first=0.989720628643679
+ t51_last=0.600240557976562
+ t82_first=0.526227089962019
+ t92_first=0.838716135852473
+ t92_last=0.55998431115434
+ t8_first=0.850918886520036
+ t8_last=0.733827987672059
+ t84_first=0.954418998176406
+ t84_last=0.467755901940447
+ t19_first=1.31459244850816
+ t77_first=0.874750536649259
+ t77_last=0
+ t42_first=0
+ t85_first=0.117636673557969
+ t85_last=0
+ t32_first=0.462068755125719
+ t32_last=0.307394392099483
+ t117_first=1.37101359945251
+ t117_last=1.09647459854863
+ t47_first=1.25533503347817
+ t17_first=1.63693333416962
+ t17_last=1.42100130113054
+ t74_first=1.41371051809079
+ t74_last=1.39598783724985
+ t95_first=1.54838236483809
+ t95_last=1.31786554160165
+ t113_first=0.865531361069888
+ t113_last=0.505926371743212
+ t5_first=0.515508306260644
+ t5_last=0.421888818350227
+ t119_first=1.21568755074034
+ t119_last=1.15890785997249
+ t89_first=1.2112942078084
+ t89_last=1.04252306283229
+ t26_first=1.25702858884414
+ t3_first=1.20794585950093
+ t3_last=0.779567143892377
+ t78_first=0.795973977440346
+ t78_last=0.707083720609541
+ t27_first=0.453314847609606
+ t94_first=0.671281719627647
+ t94_last=0.559985002927101
+ t108_first=0.687882495081026
+ t108_last=0.391999495059122
+ t33_first=0.434108296473588
+ t70_first=0.561327059084469
+ t80_first=0.552190013521721
+ t114_first=0.656306095983232
+ t114_last=0.451671921370781
+ t49_first=0.520293535431788
+ t91_first=0.209840211603557
+ t91_last=0
+ t52_first=0.181845228287012
+ t52_last=0
+ t61_first=0.001508655817468
+ t61_last=0
+ t71_first=0.03687460768573
+ t71_last=0
+ t105_first=0
+ t60_first=0.152391164705548
+ t60_last=0
+ t40_first=0.532032297945885
+ t40_last=0
+ t6_first=0
+ t121_first=0.514256098804265
+ t121_last=0.473602671248928
+ t68_first=0.214460830647723
+ t68_last=0
+ t63_first=0
+ t90_first=0.090048667625308
+ t90_last=0.026913951353523
+ t76_first=0.032479741793698
+ t76_last=0
+ t29_first=0.512552217728862
+ t86_first=0.600705495238115
+ t45_first=0.559967438615148
+ t116_first=0.698822772543173
+ t116_last=0
+ t56_first=0
+ t28_first=0.288689018590462
+ t28_last=0.276299544922343
+ t2_first=1.19724747668895
+ t2_last=1.16341031867128
+ t35_first=1.16377085882505
+ t35_last=0.835739382083768
+ t88_first=0.902005957954719
+ t88_last=0.851046623829626
+ t115_first=0.68200396449522
+ t120_first=1.37977618849565
+ t57_first=1.46013669237745
+ t21_first=1.89093293067996
+ t21_last=1.74727369261615
+ t53_first=2.11088757641574
+ t53_last=2.05052721139254
+ t12_first=3.34481706879891
+ t12_last=2.51586619451093
+ t99_first=2.5970128518112
+ t18_first=2.58470727564839
+ t18_last=2.20111400587801
+ t100_first=1.93220017256477
+ t100_last=1.74053278690143
+ t96_first=2.95935074321584
+ t23_first=2.81629624322107
+ t23_last=2.74547925425423
+ t98_first=3.31867716969034
+ t98_last=2.96583096078926
+ t69_first=3.92714732906068
+ t69_last=3.49956662029034
+                
+  Using ambiguities in tree likelihood.
+  Ignoring character uncertainty in tree likelihood.
+  With 106 unique site patterns.
+  Using rescaling scheme : dynamic
+  Using ambiguities in tree likelihood.
+  Ignoring character uncertainty in tree likelihood.
+  With 59 unique site patterns.
+  Using rescaling scheme : dynamic
+java.lang.NullPointerException: Cannot invoke "beast.base.evolution.substitutionmodel.EigenDecomposition.getEigenVectors()" because "ed" is null
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.setUpSubstModel(BeagleTreeLikelihood.java:534)
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.initialize(BeagleTreeLikelihood.java:424)
+	at beast.base.evolution.likelihood.BeagleTreeLikelihood.initAndValidate(BeagleTreeLikelihood.java:107)
+	at beast.base.core.BEASTInterface.initByName(BEASTInterface.java:109)
+	at beast.base.evolution.likelihood.TreeLikelihood.initAndValidate(TreeLikelihood.java:172)
+	at beast.base.parser.XMLParser.initBEASTObjects(XMLParser.java:518)
+	at beast.base.parser.XMLParser.parse(XMLParser.java:681)
+	at beast.base.parser.XMLParser.parseFile(XMLParser.java:347)
+	at beastfx.app.beast.BeastMCMC.parseArgs(BeastMCMC.java:235)
+	at beastfx.app.beast.BeastMain.main(BeastMain.java:462)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at javafx.graphics/com.sun.javafx.application.LauncherImpl.launchApplicationWithArgs(LauncherImpl.java:464)
+	at javafx.graphics/com.sun.javafx.application.LauncherImpl.launchApplication(LauncherImpl.java:364)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/sun.launcher.LauncherHelper$FXHelper.main(LauncherHelper.java:1099)
+WARNING: If nothing seems to be happening on screen this is because none of the loggers give feedback to screen.
+Writing file /home/ket581/skyline/SUMMER/skyline-SRFBD-validation/runs/run_28/inf/56/sRanges.42.log
+Writing file /home/ket581/skyline/SUMMER/skyline-SRFBD-validation/runs/run_28/inf/56/sRanges.42.trees
+End likelihood: -3345.3548691960514
