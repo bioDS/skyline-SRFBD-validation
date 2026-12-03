@@ -14,6 +14,8 @@
 #           coverage plots, estimate plots, summary tables, and
 #           rank uniformity validation (RUV / SBC) ECDF plots
 # The number of skyline intervals is taken from true_rates.csv.
+# Clock rates (clockRate_dna, clockRate_morph) are included automatically
+# when they appear in the BEAST logs, i.e. for the *_clock_rate templates.
 ######################################################
 library(ggplot2)
 library(coda)
@@ -41,8 +43,8 @@ true.rates <- fread(paste0(run_dir, "true_rates.csv"), sep = ",", fill = TRUE)
 n       <- nrow(true.rates)
 ints    <- length(grep("^div_rate_[0-9]+$", names(true.rates)))
 burnin  <- 0.1
-min_ess <- 200
-n_keep  <- 200   # posterior draws kept (evenly thinned) per simulation for rank calculation
+min_ess <- 625
+n_keep  <- 500   # posterior draws kept (evenly thinned) per simulation for rank calculation
 probs   <- seq(0, 1, 0.05)
 cat("run_", run_num, ": ", n, " simulations, ", ints, " interval(s)\n", sep = "")
 
@@ -68,6 +70,34 @@ params <- data.frame(
                "Sampling at present prob", "MRCA", "Origin"),
   stringsAsFactors = FALSE
 )
+
+######################################################
+# Clock rates: added only if the inference estimated them,
+# i.e. if clockRate_dna / clockRate_morph appear in the BEAST logs.
+# True values come from true_rates.csv (columns clock_rate_dna, clock_rate_morph)
+# if present; otherwise true_clock_rate is used for every simulation.
+######################################################
+true_clock_rate <- 0.01   # clock rate used to simulate the data
+
+first_log <- head(Sys.glob(paste0(inf_dir, "*/*.log")), 1)
+if (length(first_log)) {
+  log_header <- names(read.table(first_log, header = TRUE, sep = "\t", nrows = 1))
+  clock_params <- data.frame(
+    name     = c("clockRateDNA", "clockRateMorph"),
+    log_col  = c("clockRate_dna", "clockRate_morph"),
+    true_col = c("clock_rate_dna", "clock_rate_morph"),
+    label    = c("Clock rate (DNA)", "Clock rate (morphology)"),
+    stringsAsFactors = FALSE)
+  clock_params <- clock_params[clock_params$log_col %in% log_header, ]
+  if (nrow(clock_params)) {
+    for (col in setdiff(clock_params$true_col, names(true.rates))) {
+      cat("No", col, "column in true_rates.csv; using", true_clock_rate, "as the true value\n")
+      true.rates[, (col) := true_clock_rate]
+    }
+    params <- rbind(params, clock_params)
+    cat("Clock rates estimated:", paste(clock_params$log_col, collapse = ", "), "\n")
+  }
+}
 
 missing_cols <- setdiff(params$true_col, names(true.rates))
 if (length(missing_cols))
@@ -203,14 +233,14 @@ plot_param <- function(name, label) {
     stat_summary(data = dd, aes(x = p, y = vals), fun.data = "mean_cl_boot",
                  fun.args = list(conf.int = .95, B = 1000), colour = "blue") +
     xlab("Credible interval width") + ylab("Truth recovery proportion") +
-    theme_minimal() + ggtitle(label)
+    theme_minimal() # + ggtitle(label)
 
   lims <- range(c(sub$true, sub$lower, sub$upper))
   p_est <- ggplot(sub) +
     geom_abline(intercept = 0, slope = 1, color = "red", linetype = "dashed") +
     geom_errorbar(aes(x = true, ymin = lower, ymax = upper), colour = "grey", width = 0.01) +
     geom_point(aes(x = true, y = estimated), size = 2) +
-    theme_minimal() + ggtitle(label)
+    theme_minimal() # + ggtitle(label)
   p_log <- p_est + scale_x_log10(limits = lims) + scale_y_log10(limits = lims)
 
   ggsave(paste0(fig_dir, "qq_", name, ".pdf"),       p_qq,  width = 6, height = 5)
@@ -223,13 +253,15 @@ plot_param <- function(name, label) {
 plots <- setNames(lapply(seq_len(nrow(params)), function(k)
   plot_param(params$name[k], params$label[k])), params$name)
 
-# view any plot interactively, e.g. plots$turnover2$qq
+# view any plot interactively, e.g. plots$turnover2$qq or plots$clockRateDNA$qq
 
 ######################################################
 # Rank uniformity validation (RUV / SBC)
 # If inference is calibrated, each parameter's ranks are uniform on 0..n_keep,
 # so the ECDF stays inside the band. The origin is fixed at 4 in the simulation
 # rather than drawn from its prior, so its ranks are not expected to be uniform.
+# The same applies to the clock rates if they are fixed in the simulation
+# rather than drawn from their (exponential) priors.
 ######################################################
 # runs whose posterior ESS is below min_ess are left out of the RUV plots
 remove <- which(post_ess < min_ess)
@@ -237,6 +269,7 @@ cat("RUV: removing", length(remove), "run(s) with posterior ESS <", min_ess,
     if (length(remove)) paste0("(", paste(remove, collapse = ", "), ")") else "", "\n")
 ranks_ruv <- ranks[!ranks$sim_id %in% remove, ]
 writeLines(as.character(remove), paste0(fig_dir, "ruv_removed_low_ess.txt"))
+# ranks_ruv <- ranks   # ESS filter off: use every run
 
 ruv_theme <- ggplot2::theme_bw() +
   ggplot2::theme(legend.position = "none",
@@ -249,11 +282,11 @@ for (k in seq_len(nrow(params))) {
   sub <- ranks_ruv[ranks_ruv$variable == v, c("sim_id", "variable", "rank")]
 
   p_ecdf <- SBC::plot_ecdf(sub, max_rank = n_keep) + ruv_theme +
-    ggplot2::xlab("Normalised rank") + ggplot2::ylab("Cumulative Probability") +
-    ggplot2::ggtitle(params$label[k])
+    ggplot2::xlab("Normalised rank") + ggplot2::ylab("Cumulative Probability") # +
+    #ggplot2::ggtitle(params$label[k])
   p_diff <- SBC::plot_ecdf_diff(sub, max_rank = n_keep) + ruv_theme +
-    ggplot2::xlab("Normalised rank") + ggplot2::ylab("ECDF difference") +
-    ggplot2::ggtitle(params$label[k])
+    ggplot2::xlab("Normalised rank") + ggplot2::ylab("ECDF difference") # +
+    # ggplot2::ggtitle(params$label[k])
 
   ggsave(paste0(fig_dir, "ecdf_", v, ".pdf"),      p_ecdf, width = 10, height = 10)
   ggsave(paste0(fig_dir, "ecdf_diff_", v, ".pdf"), p_diff, width = 10, height = 10)

@@ -23,6 +23,18 @@
 # (-displayfd), so tasks sharing a node can't collide, and it is always shut
 # down and its files removed when the task ends, including on time-limit
 # (SLURM sends SIGTERM 120 s before the limit, see --signal above).
+#
+# Two known start-up failures are retried automatically:
+#   - "Origin parameter (...) must be larger than tree height": the random starting
+#     tree is above the fixed origin. Retried with seed 43, 44, ... up to BEAST_TRIES
+#     attempts in total (default 5; pipeline.sh passes it in).
+#   - "Likelihood incorrectly calculated" (run stopped before the end): scaling="always"
+#     is added to every TreeLikelihood in ssRanges_inference.xml (original kept as
+#     ssRanges_inference.xml.noscaling.bak) and the same seed is re-run once, with
+#     -beagle_scaling always. Not retried again if it happens with scaling on.
+# The log/trees/state files of a failed attempt are deleted before the next one.
+# Exit status 3: origin error in every attempt; 4: likelihood error with scaling on.
+# Note: after an origin retry the logs are named with the new seed (sRanges.43.log ...).
 
 BASE_DIR="$SLURM_SUBMIT_DIR"
 TASK=$SLURM_ARRAY_TASK_ID
@@ -101,39 +113,122 @@ trap stop_xvfb EXIT
 
 # On SIGTERM (time limit warning or scancel), stop BEAST, then carry on to
 # the normal end of the script so logging and cleanup still happen.
+GOT_SIGNAL=false
 on_signal() {
     echo "Signal received at $(date), stopping BEAST" >&2
+    GOT_SIGNAL=true
     kill -TERM "$JAVA_PID" 2>/dev/null
 }
 trap on_signal TERM INT HUP
 
 # ---------------------------------------------------------------------------
-# Run BEAST in the background and wait, so signals are handled immediately.
+# Retry settings and helpers
 # ---------------------------------------------------------------------------
-"$JAVA" \
-    -Djava.awt.headless=true -Djava.library.path=/lib/x86_64-linux-gnu/ \
-    --add-modules javafx.fxml,javafx.base \
-    -jar "$JAR_PATH" -threads -1 -seed 42 \
-    -version_file "$VERSION_DIR/version-ssr.xml" \
-    -version_file "$VERSION_DIR/version-sr.xml" \
-    -version_file "$VERSION_DIR/version-feast.xml" \
-    -version_file "$VERSION_DIR/version-beast.xml" \
-    -version_file "$VERSION_DIR/version-sa.xml" \
-    -version_file "$VERSION_DIR/version-beastLabs.xml" \
-    -version_file "$VERSION_DIR/version-mm.xml" \
-    -version_file "$VERSION_DIR/version-beastfx.xml" \
-    -overwrite ssRanges_inference.xml &
-JAVA_PID=$!
+XML=ssRanges_inference.xml
+SEED=42
+BEAST_TRIES=${BEAST_TRIES:-5}
+OUT_FILE="$RUN_DIR/slurm_logs/slurm-${SLURM_ARRAY_JOB_ID}_${TASK}.out"
+ERR_FILE="$RUN_DIR/slurm_logs/slurm-${SLURM_ARRAY_JOB_ID}_${TASK}.err"
+ORIGIN_ERROR="must be larger than tree height"
+LIKELIHOOD_ERROR="Likelihood incorrectly calculated"
+CHAIN_END="End likelihood"   # BEAST prints this when the chain has run to the end
+# TreeLikelihood elements, short or full class name, either quote style
+TL_SPEC="spec=[\"'](beast\.base\.evolution\.likelihood\.)?TreeLikelihood[\"']"
 
-wait "$JAVA_PID"
-STATUS=$?
-# If a signal interrupted the wait, keep waiting until BEAST has really exited
-while kill -0 "$JAVA_PID" 2>/dev/null; do
+SCALED=false
+grep -Eq "$TL_SPEC[^>]*scaling=[\"']always[\"']" "$XML" && SCALED=true
+EXTRA_ARGS=()
+
+# what BEAST wrote to the .out and .err files during the current attempt
+attempt_output() {
+    tail -c +$((OUT_OFF + 1)) "$OUT_FILE"
+    tail -c +$((ERR_OFF + 1)) "$ERR_FILE"
+}
+
+# remove what a failed attempt wrote, so it is not mistaken for a finished run
+clean_attempt() {
+    rm -f "sRanges.${SEED}.log" "sRanges.${SEED}.trees" "${XML}.state"
+}
+
+# add scaling="always" to every TreeLikelihood that has no scaling attribute yet
+turn_on_scaling() {
+    if ! grep -Eq "$TL_SPEC" "$XML"; then
+        echo "No TreeLikelihood found in $XML - cannot turn on scaling" >&2
+        return 1
+    fi
+    [ -f "${XML}.noscaling.bak" ] || cp "$XML" "${XML}.noscaling.bak"
+    sed -E -i "/$TL_SPEC/{/scaling=/!s/($TL_SPEC)/\1 scaling=\"always\"/}" "$XML"
+    echo "TreeLikelihood lines now:"
+    grep -E "$TL_SPEC" "$XML"
+}
+
+# ---------------------------------------------------------------------------
+# Run BEAST in the background and wait, so signals are handled immediately.
+# Repeated only for the two start-up failures described at the top.
+# ---------------------------------------------------------------------------
+ATTEMPT=1
+while true; do
+    OUT_OFF=$(stat -c %s "$OUT_FILE")
+    ERR_OFF=$(stat -c %s "$ERR_FILE")
+    echo "Attempt $ATTEMPT/$BEAST_TRIES  seed $SEED  scaling always: $SCALED  $(date)"
+
+    "$JAVA" \
+        -Djava.awt.headless=true -Djava.library.path=/lib/x86_64-linux-gnu/ \
+        --add-modules javafx.fxml,javafx.base \
+        -jar "$JAR_PATH" -threads -1 -seed "$SEED" "${EXTRA_ARGS[@]}" \
+        -version_file "$VERSION_DIR/version-ssr.xml" \
+        -version_file "$VERSION_DIR/version-sr.xml" \
+        -version_file "$VERSION_DIR/version-feast.xml" \
+        -version_file "$VERSION_DIR/version-beast.xml" \
+        -version_file "$VERSION_DIR/version-sa.xml" \
+        -version_file "$VERSION_DIR/version-beastLabs.xml" \
+        -version_file "$VERSION_DIR/version-mm.xml" \
+        -version_file "$VERSION_DIR/version-beastfx.xml" \
+        -overwrite "$XML" &
+    JAVA_PID=$!
+
     wait "$JAVA_PID"
     STATUS=$?
+    # If a signal interrupted the wait, keep waiting until BEAST has really exited
+    while kill -0 "$JAVA_PID" 2>/dev/null; do
+        wait "$JAVA_PID"
+        STATUS=$?
+    done
+
+    # stopped by SLURM or scancel: never retry
+    [ "$GOT_SIGNAL" = true ] && break
+
+    if attempt_output | grep -q "$ORIGIN_ERROR"; then
+        clean_attempt
+        if [ "$ATTEMPT" -ge "$BEAST_TRIES" ]; then
+            echo "Starting tree above the origin in all $BEAST_TRIES attempts - giving up" >&2
+            STATUS=3
+            break
+        fi
+        echo "Starting tree above the origin with seed $SEED - retrying with a new seed" >&2
+        ATTEMPT=$((ATTEMPT + 1))
+        SEED=$((SEED + 1))
+        continue
+    fi
+
+    if attempt_output | grep -q "$LIKELIHOOD_ERROR" && ! attempt_output | grep -q "$CHAIN_END"; then
+        clean_attempt
+        if [ "$SCALED" = true ]; then
+            echo "'$LIKELIHOOD_ERROR' again with scaling=\"always\" - not retrying" >&2
+            STATUS=4
+            break
+        fi
+        turn_on_scaling || { STATUS=4; break; }
+        SCALED=true
+        EXTRA_ARGS=(-beagle_scaling always)
+        echo "'$LIKELIHOOD_ERROR' - re-running seed $SEED with scaling=\"always\"" >&2
+        continue   # same seed; does not use up an origin attempt
+    fi
+
+    break
 done
 
-echo "Finished: $(date)  Exit status: $STATUS"
+echo "Finished: $(date)  Exit status: $STATUS  Seed: $SEED  Scaling always: $SCALED"
 
 # remove the SLURM fallback files if nothing was written to them
 for f in "$FALLBACK_OUT" "$FALLBACK_ERR"; do
